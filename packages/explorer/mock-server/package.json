@@ -8,6 +8,8 @@
     "start": "bun server.ts"
   },
   "dependencies": {
+    "@cartesi/codec": "1.0.0-beta.1",
+    "@cartesi/rpc": "2.0.0-beta.1",
     "viem": "^2.57.5"
   }
 }

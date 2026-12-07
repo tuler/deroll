@@ -1,6 +1,8 @@
 // Mock Cartesi Rollups Node JSON-RPC server for developing the explorer UI.
 // Run with: bun mock/server.ts   (serves http://localhost:10011/rpc with CORS enabled)
 
+import { erc20PortalAddress, etherPortalAddress } from '@cartesi/codec'
+import { defaultListLimit, maxBatchListWork } from '@cartesi/rpc'
 import { privateKeyToAccount } from 'viem/accounts'
 
 const hex = (n: number | bigint) => '0x' + n.toString(16)
@@ -70,11 +72,11 @@ const placeOrder = (
   be(reduceOnly, 1)
 const cancelOrder = (orderId: number) => '0x04' + be(orderId, 8)
 
-// Deterministic Cartesi portal addresses (deposits arrive from these); must
-// match @cartesi/codec's portal addresses for the explorer's deposit
-// decoding (decodeDeposit) to kick in.
-const erc20Portal = '0x42a32B3bB9d7BB2C804d5a4341a202Cf7d385F35'
-const etherPortal = '0xC7829a00574B87F34C57F836816EC5A860509faC'
+// Deterministic Cartesi portal addresses (deposits arrive from these), taken
+// from @cartesi/codec so they always match what the explorer's deposit
+// decoding (decodeDeposit) recognizes.
+const erc20Portal = erc20PortalAddress
+const etherPortal = etherPortalAddress
 const collateralToken = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913' // USDC (perp-dex collateral)
 const priceFeed = addr(50)
 const trader1 = addr(53)
@@ -806,7 +808,9 @@ const standingChanges = [
 type Params = Record<string, any>
 
 function paginate<T>(items: T[], params: Params) {
-  const limit = Math.max(1, Number(params.limit ?? 50))
+  // Like the node: an omitted or zero limit means the default, and a higher
+  // one is clamped to the maximum and reported back in `pagination.limit`.
+  const limit = Math.min(Number(params.limit) || defaultListLimit, maxBatchListWork)
   const offset = Math.max(0, Number(params.offset ?? 0))
   const sorted = params.descending ? [...items].reverse() : items
   return {
