@@ -33,12 +33,12 @@
         "test": "vitest"
     },
     "dependencies": {
-        "@cartesi/codec": "1.0.0-alpha.5",
+        "@cartesi/codec": "1.0.0-beta.1",
         "viem": "^2.57.5"
     },
     "devDependencies": {
         "@biomejs/biome": "catalog:",
-        "@cartesi/rollup": "1.0.0-alpha.3",
+        "@cartesi/rollup": "1.0.0-beta.1",
         "@deroll/tsconfig": "workspace:*",
         "@types/node": "^26.6.5",
         "@vitest/coverage-istanbul": "^5.0.4",
@@ -52,6 +52,6 @@
         "access": "public"
     },
     "peerDependencies": {
-        "@cartesi/rollup": "1.0.0-alpha.3"
+        "@cartesi/rollup": "1.0.0-beta.1"
     }
 }

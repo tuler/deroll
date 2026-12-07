@@ -17,7 +17,7 @@ Before you start building you need to setup the Cartesi development environment:
 :::code-group
 
 ```bash [npm]
-npm install -g @cartesi/cli@alpha
+npm install -g @cartesi/cli@beta
 ```
 
 :::
@@ -112,7 +112,7 @@ $ cartesi run
 
 This will run a few services on your machine:
 
-1. an [anvil](https://book.getfoundry.sh/anvil/) instance running at http://127.0.0.1:6751/anvil which contains all Cartesi infrastructure [smart contracts](https://github.com/cartesi/rollups-contracts/tree/next/3.0) deployed to it, and also a few test contracts. You can see the addresses of these contracts by executing the `cartesi address-book` command.
+1. an [anvil](https://book.getfoundry.sh/anvil/) instance running at http://127.0.0.1:6751/anvil which contains all Cartesi infrastructure [smart contracts](https://github.com/cartesi/rollups-contracts/tree/v3.0.0-beta.1) deployed to it, and also a few test contracts. You can see the addresses of these contracts by executing the `cartesi address-book` command.
 
 2. a [JSON-RPC]() server running at http://127.0.0.1:6751/rpc which you can use to query outputs produced by your application.
 

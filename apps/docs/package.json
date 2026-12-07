@@ -10,9 +10,9 @@
         "preview": "vocs preview"
     },
     "dependencies": {
-        "@cartesi/codec": "1.0.0-alpha.5",
-        "@cartesi/rollup": "1.0.0-alpha.3",
-        "@cartesi/vocs-theme": "0.1.0-alpha.0",
+        "@cartesi/codec": "1.0.0-beta.1",
+        "@cartesi/rollup": "1.0.0-beta.1",
+        "@cartesi/vocs-theme": "0.1.0-beta.1",
         "@deroll/genext2fs": "workspace:*",
         "@deroll/wallet": "workspace:*",
         "@types/react": "^19",

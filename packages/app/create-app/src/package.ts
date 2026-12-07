@@ -19,7 +19,7 @@ export const packageJson = async (options: CreateAppOptions) => {
 
     // binding package needs to be a direct dependency, because we are using bundling with esbuild
     dependencies["@cartesi/rollup"] =
-        `^${await latestVersion("@cartesi/rollup", { version: "alpha" })}`;
+        `^${await latestVersion("@cartesi/rollup", { version: "beta" })}`;
 
     const devDependencies = {
         "@types/node": `^${await latestVersion("@types/node")}`,

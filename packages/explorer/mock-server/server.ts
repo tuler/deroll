@@ -73,8 +73,8 @@ const cancelOrder = (orderId: number) => '0x04' + be(orderId, 8)
 // Deterministic Cartesi portal addresses (deposits arrive from these); must
 // match @cartesi/codec's portal addresses for the explorer's deposit
 // decoding (decodeDeposit) to kick in.
-const erc20Portal = '0x3332DE61a8BB9aC84893b2f552Fe81C9a6dC5419'
-const etherPortal = '0x035b11Be55656c6cfC822D1CaE568C1Af2e497b0'
+const erc20Portal = '0x42a32B3bB9d7BB2C804d5a4341a202Cf7d385F35'
+const etherPortal = '0xC7829a00574B87F34C57F836816EC5A860509faC'
 const collateralToken = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913' // USDC (perp-dex collateral)
 const priceFeed = addr(50)
 const trader1 = addr(53)
