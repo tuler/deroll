@@ -192,6 +192,8 @@
       "name": "@deroll/mock-server",
       "version": "0.1.1-alpha.0",
       "dependencies": {
+        "@cartesi/codec": "1.0.0-beta.1",
+        "@cartesi/rpc": "2.0.0-beta.1",
         "viem": "^2.57.5",
       },
     },

@@ -44,8 +44,11 @@ export function Pager({
     onChange: (next: { limit?: number; offset?: number }) => void;
 }) {
     const total = pagination?.totalCount ?? 0;
+    // The node clamps an oversized `limit` (e.g. hand-edited in the URL) and
+    // reports the value it used, so page with that rather than the request's.
+    const pageSize = pagination?.limit || limit;
     const from = total === 0 ? 0 : offset + 1;
-    const to = Math.min(offset + limit, total);
+    const to = Math.min(offset + pageSize, total);
 
     const controlClass =
         "rounded-md border border-neutral-300 bg-white dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200";
@@ -74,7 +77,7 @@ export function Pager({
                     type="button"
                     disabled={offset === 0}
                     onClick={() =>
-                        onChange({ offset: Math.max(0, offset - limit) })
+                        onChange({ offset: Math.max(0, offset - pageSize) })
                     }
                     className={`${controlClass} px-3 py-1 disabled:opacity-40 enabled:hover:bg-neutral-50 dark:enabled:hover:bg-neutral-800 enabled:cursor-pointer`}
                 >
@@ -82,8 +85,8 @@ export function Pager({
                 </button>
                 <button
                     type="button"
-                    disabled={offset + limit >= total}
-                    onClick={() => onChange({ offset: offset + limit })}
+                    disabled={offset + pageSize >= total}
+                    onClick={() => onChange({ offset: offset + pageSize })}
                     className={`${controlClass} px-3 py-1 disabled:opacity-40 enabled:hover:bg-neutral-50 dark:enabled:hover:bg-neutral-800 enabled:cursor-pointer`}
                 >
                     Next →

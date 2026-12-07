@@ -78,14 +78,14 @@ export default defineConfig(({ mode }) => {
     // (esm.sh leaves them external, see src/decoder/github.ts) and this import
     // map resolves them — pinned to the versions the explorer itself depends
     // on, so authors bundle nothing and every decoder shares one vetted copy.
-    // codec's own viem import stays external too, so it resolves through this
-    // same map to the single pinned viem.
+    // (codec no longer imports viem: since its beta it is built on ox, which
+    // esm.sh resolves on its own.)
     const viemVersion = pkg.dependencies.viem.replace(/^[^\d]*/, "");
     const codecVersion = pkg.dependencies["@cartesi/codec"];
     const importMap = JSON.stringify({
         imports: {
             "@deroll/decoder": kitUrl,
-            "@cartesi/codec": `${esmBase}/@cartesi/codec@${codecVersion}?external=viem`,
+            "@cartesi/codec": `${esmBase}/@cartesi/codec@${codecVersion}`,
             viem: `${esmBase}/viem@${viemVersion}`,
             "viem/": `${esmBase}/viem@${viemVersion}/`,
         },
