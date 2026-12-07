@@ -21,8 +21,8 @@
         "access": "public"
     },
     "dependencies": {
-        "@cartesi/codec": "1.0.0-alpha.5",
-        "@cartesi/client": "2.0.0-alpha.41",
+        "@cartesi/codec": "1.0.0-beta.1",
+        "@cartesi/client": "2.0.0-beta.1",
         "viem": "^2.57.5"
     }
 }

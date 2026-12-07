@@ -30,7 +30,7 @@
         "dist/**"
     ],
     "dependencies": {
-        "@cartesi/rollup": "1.0.0-alpha.3",
+        "@cartesi/rollup": "1.0.0-beta.1",
         "@deroll/wallet": "workspace:*",
         "viem": "^2.57.5"
     },
